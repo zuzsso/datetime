@@ -9,6 +9,7 @@ use DateAndTime\UseCase\FormatDateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use DateAndTime\Service\DateTimeComparator;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class DateTimeComparatorTest extends CustomTestCase
 {
@@ -23,7 +24,7 @@ class DateTimeComparatorTest extends CustomTestCase
         $this->sut = new DateTimeComparator($formatDateTime);
     }
 
-    public function returnsCorrectResultsDataProvider(): array
+    public static function returnsCorrectResultsDataProvider(): array
     {
         $d1 = new DateTimeImmutable();
 
@@ -60,9 +61,7 @@ class DateTimeComparatorTest extends CustomTestCase
         ];
     }
 
-    /**
-     * @dataProvider returnsCorrectResultsDataProvider
-     */
+    #[DataProvider('returnsCorrectResultsDataProvider')]
     public function testReturnsCorrectResults(
         DateTimeImmutable $d1,
         DateTimeImmutable $d2,

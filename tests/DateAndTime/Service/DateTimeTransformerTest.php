@@ -8,6 +8,7 @@ use DateAndTime\Tests\CustomTestCase;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateAndTime\Service\DateTimeTransformer;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 
 class DateTimeTransformerTest extends CustomTestCase
@@ -67,7 +68,7 @@ class DateTimeTransformerTest extends CustomTestCase
         self::assertEquals('2024-02-04 21:25:57', $actual->format('Y-m-d H:i:s'));
     }
 
-    public function incorrectValuesDataProvider(): array
+    public static function incorrectValuesDataProvider(): array
     {
         $dt = new DateTimeImmutable();
 
@@ -88,9 +89,7 @@ class DateTimeTransformerTest extends CustomTestCase
         return $testCaseScenarios;
     }
 
-    /**
-     * @dataProvider incorrectValuesDataProvider
-     */
+    #[DataProvider('incorrectValuesDataProvider')]
     public function testSubtractDaysThrowsCorrectException(
         string $functionName,
         DateTimeImmutable $dt,
