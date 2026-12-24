@@ -77,8 +77,8 @@ class Stopwatch
             throw new RuntimeException("Stopwatch never stopped. ID = " . $this->id);
         }
 
-        $s = (int)$this->start->format(DateTimeFormat::UNIX_TIMESTAMP_MS);
-        $e = (int)$this->stop->format(DateTimeFormat::UNIX_TIMESTAMP_MS);
+        $s = (int)$this->start->format(DateTimeFormatRepo::UNIX_TIMESTAMP_MS);
+        $e = (int)$this->stop->format(DateTimeFormatRepo::UNIX_TIMESTAMP_MS);
 
         $interval = $e - $s;
 

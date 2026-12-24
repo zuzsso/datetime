@@ -50,7 +50,7 @@ class ClosedDateTimeInterval
      */
     public static function constructFromRawDateTimeApiFormat(string $from, string $to): self
     {
-        return self::constructFromRaw($from, $to, DateTimeFormat::MYSQL_DATE_TIME_FORMAT);
+        return self::constructFromRaw($from, $to, DateTimeFormatRepo::MYSQL_DATE_TIME_FORMAT);
     }
 
     /**
@@ -58,7 +58,7 @@ class ClosedDateTimeInterval
      */
     public static function constructFromRawDateApiFormat(string $from, string $to): self
     {
-        return self::constructFromRaw($from, $to, DateTimeFormat::MYSQL_DATE_FORMAT);
+        return self::constructFromRaw($from, $to, DateTimeFormatRepo::MYSQL_DATE_FORMAT);
     }
 
     /**
@@ -78,22 +78,22 @@ class ClosedDateTimeInterval
 
     public function getFromMySqlDateTimeFormat(): string
     {
-        return $this->from->format(DateTimeFormat::MYSQL_DATE_TIME_FORMAT);
+        return $this->from->format(DateTimeFormatRepo::MYSQL_DATE_TIME_FORMAT);
     }
 
     public function getToMySqlDateTimeFormat(): string
     {
-        return $this->to->format(DateTimeFormat::MYSQL_DATE_TIME_FORMAT);
+        return $this->to->format(DateTimeFormatRepo::MYSQL_DATE_TIME_FORMAT);
     }
 
     public function getFromMySqlDateFormat(): string
     {
-        return $this->from->format(DateTimeFormat::MYSQL_DATE_FORMAT);
+        return $this->from->format(DateTimeFormatRepo::MYSQL_DATE_FORMAT);
     }
 
     public function getToMySqlDateFormat(): string
     {
-        return $this->to->format(DateTimeFormat::MYSQL_DATE_FORMAT);
+        return $this->to->format(DateTimeFormatRepo::MYSQL_DATE_FORMAT);
     }
 
     public function getIntervalInDays(): int
