@@ -28,7 +28,7 @@ class DateTimeComparator implements CompareDateTime
         $diff = $ts2 - $ts1;
 
         if ($absolute) {
-            return (int)(abs($diff));
+            return abs($diff);
         }
 
         return $diff;

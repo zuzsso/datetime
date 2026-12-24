@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DateAndTime\Service;
 
+use DateAndTime\Type\DateTimeFormat;
 use DateAndTime\UseCase\FormatDateTime;
 use DateAndTime\UseCase\TransformDateTime;
 use DateTimeImmutable;
@@ -11,11 +12,6 @@ use RuntimeException;
 
 class DateTimeFormatter implements FormatDateTime
 {
-    private const MYSQL_DATE_TIME_FORMAT = 'Y-m-d H:i:s';
-    private const MYSQL_DATE_FORMAT = 'Y-m-d';
-    private const PROJECT_ID_FORMAT = 'YmdHis';
-    private const ISO_8601 = 'Y-m-d\TH:i:sO';
-
     private TransformDateTime $transformDateTime;
 
     public function __construct(TransformDateTime $transformDateTime)
@@ -25,11 +21,12 @@ class DateTimeFormatter implements FormatDateTime
 
     public function fromMySqlDateTimeToImmutable(string $mysqlDateTime): DateTimeImmutable
     {
-        $result = DateTimeImmutable::createFromFormat(self::MYSQL_DATE_TIME_FORMAT, $mysqlDateTime);
+        $result = DateTimeImmutable::createFromFormat(DateTimeFormat::MYSQL_DATE_TIME_FORMAT, $mysqlDateTime);
 
         if ($result === false) {
             throw new RuntimeException(
-                "Could not convert literal '$mysqlDateTime' to Date time format " . self::MYSQL_DATE_TIME_FORMAT
+                "Could not convert literal '$mysqlDateTime' to Date time format " .
+                DateTimeFormat::MYSQL_DATE_TIME_FORMAT
             );
         }
 
@@ -38,16 +35,16 @@ class DateTimeFormatter implements FormatDateTime
 
     public function fromImmutableToMySqlDateTime(DateTimeImmutable $d): string
     {
-        return $d->format(self::MYSQL_DATE_TIME_FORMAT);
+        return $d->format(DateTimeFormat::MYSQL_DATE_TIME_FORMAT);
     }
 
     public function fromMySqlDateToImmutable(string $mysqlDate): DateTimeImmutable
     {
-        $result = DateTimeImmutable::createFromFormat(self::MYSQL_DATE_FORMAT, $mysqlDate);
+        $result = DateTimeImmutable::createFromFormat(DateTimeFormat::MYSQL_DATE_FORMAT, $mysqlDate);
 
         if ($result === false) {
             throw new RuntimeException(
-                "Could not convert literal '$mysqlDate' to Date time format " . self::MYSQL_DATE_FORMAT
+                "Could not convert literal '$mysqlDate' to Date time format " . DateTimeFormat::MYSQL_DATE_FORMAT
             );
         }
 
@@ -56,21 +53,21 @@ class DateTimeFormatter implements FormatDateTime
 
     public function fromImmutableToMySqlDate(DateTimeImmutable $d): string
     {
-        return $d->format(self::MYSQL_DATE_FORMAT);
+        return $d->format(DateTimeFormat::MYSQL_DATE_FORMAT);
     }
 
-    public function fromImmutableToProjectId(DateTimeImmutable $d): int
+    public function fromImmutableToDateTimeCompact(DateTimeImmutable $d): int
     {
-        return (int)$d->format(self::PROJECT_ID_FORMAT);
+        return (int)$d->format(DateTimeFormat::DATE_TIME_COMPACT);
     }
 
     public function fromStringToIso8601(string $dateAsString): DateTimeImmutable
     {
-        $result = DateTimeImmutable::createFromFormat(self::ISO_8601, $dateAsString);
+        $result = DateTimeImmutable::createFromFormat(DateTimeFormat::ISO_8601, $dateAsString);
 
         if ($result === false) {
             throw new RuntimeException(
-                "Could not convert literal '$dateAsString' to Date time format " . self::ISO_8601
+                "Could not convert literal '$dateAsString' to Date time format " . DateTimeFormat::ISO_8601
             );
         }
 
@@ -79,6 +76,6 @@ class DateTimeFormatter implements FormatDateTime
 
     public function fromImmutableToIso8601(DateTimeImmutable $d): string
     {
-        return $d->format(self::ISO_8601);
+        return $d->format(DateTimeFormat::ISO_8601);
     }
 }

@@ -26,9 +26,6 @@ class DateTimeProvider implements ProvideDateTime
         return new DateTimeImmutable('now');
     }
 
-    /**
-     * @inheritDoc
-     */
     public function getExternalUtcDateTime(): DateTimeImmutable
     {
         $externalServer = "https://www.utctime.net/";

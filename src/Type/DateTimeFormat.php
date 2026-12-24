@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace DateAndTime\Type;
+
+final class DateTimeFormat
+{
+    public final const string MYSQL_DATE_FORMAT = 'Y-m-d';
+    public final const string MYSQL_DATE_TIME_FORMAT = 'Y-m-d H:i:s';
+    public final const string ISO_UTC_FORMAT = 'Y-m-d\TH:i:s\Z';
+    public final const string UNIX_TIMESTAMP_MS = 'Uv';
+    public final const string ISO_8601 = 'Y-m-d\TH:i:sO';
+    public final const string DATE_TIME_COMPACT = 'YmdHis';
+}
