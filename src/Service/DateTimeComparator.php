@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DateAndTime\Service;
 
+use DateAndTime\Type\DateTimeFormatRepo;
 use DateAndTime\UseCase\FormatDateTime;
 use DateTimeImmutable;
 use DateAndTime\UseCase\CompareDateTime;
@@ -40,5 +41,12 @@ class DateTimeComparator implements CompareDateTime
         $f2 = $this->formatDateTime->fromImmutableToMySqlDateTime($d2);
 
         return $f1 === $f2;
+    }
+
+    public function sameInstantMicroSecondPrecision(DateTimeImmutable $d1, DateTimeImmutable $d2): bool
+    {
+        return
+            $d1->format(DateTimeFormatRepo::UNIX_TIMESTAMP_MICRO_SECONDS) ===
+            $d2->format(DateTimeFormatRepo::UNIX_TIMESTAMP_MICRO_SECONDS);
     }
 }

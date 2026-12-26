@@ -17,4 +17,6 @@ interface CompareDateTime
     public function getDifferenceInSeconds(DateTimeImmutable $d1, DateTimeImmutable $d2, bool $absolute = false): int;
 
     public function equalsMySqlDateTimeFormat(DateTimeImmutable $d1, DateTimeImmutable $d2): bool;
+
+    public function sameInstantMicroSecondPrecision(DateTimeImmutable $d1, DateTimeImmutable $d2): bool;
 }
