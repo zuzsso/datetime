@@ -19,7 +19,7 @@ use DateAndTime\UseCase\TransformDateTime;
 
 use function DI\autowire;
 
-class DependencyInjectionManifest extends AbstractDependencyInjection
+class DateAndTimeDiManifest extends AbstractDependencyInjection
 {
     public static function getDependencies(): array
     {
