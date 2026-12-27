@@ -100,4 +100,9 @@ class ClosedDateTimeInterval
     {
         return ($this->to->diff($this->from))->days;
     }
+
+    public function contains(DateTimeImmutable $d): bool
+    {
+        return ($d >= $this->from) && ($d <= $this->to);
+    }
 }
