@@ -105,4 +105,14 @@ class ClosedDateTimeInterval
     {
         return ($d >= $this->from) && ($d <= $this->to);
     }
+
+    public function getFrom(): DateTimeImmutable
+    {
+        return $this->from;
+    }
+
+    public function getTo(): DateTimeImmutable
+    {
+        return $this->to;
+    }
 }
